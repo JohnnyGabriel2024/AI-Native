@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenGaPpa (OPG Latam) · Manual Oficial</title>
+    <!-- Bootstrap 5.2 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --opg-primary: #0b2a4a;
+            --opg-primary-light: #1a3f6a;
+            --opg-accent: #2563eb;
+            --opg-accent-light: #3b82f6;
+            --opg-gray-50: #f8fafc;
+            --opg-gray-100: #f1f4f9;
+            --opg-gray-200: #e2e8f0;
+            --opg-gray-300: #cbd5e1;
+            --opg-gray-600: #64748b;
+            --opg-gray-700: #334155;
+            --opg-gray-800: #1e293b;
+            --opg-gray-900: #0f172a;
+        }
+        * { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--opg-gray-50);
+            color: var(--opg-gray-800);
+            padding-top: 80px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar-opg {
+            background: rgba(11, 42, 74, 0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 24px rgba(0,0,0,0.12);
+            border-bottom: 3px solid var(--opg-accent);
+            padding: 0.5rem 0;
+            min-height: 70px;
+        }
+        .navbar-opg .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #fff;
+            letter-spacing: -0.3px;
+        }
+        .navbar-opg .navbar-brand i { color: #60a5fa; margin-right: 8px; }
+        .navbar-opg .nav-link {
+            color: rgba(255,255,255,0.85);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .navbar-opg .nav-link:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+        .navbar-opg .nav-link i { margin-right: 6px; }
+
+        /* ===== BOTÓN SUBIR ===== */
+        .btn-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--opg-accent);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .btn-top:hover {
+            background: #1d4ed8;
+            transform: translateY(-4px) scale(1.05);
+            color: #fff;
+        }
+
+        /* ===== MAIN ===== */
+        .main-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        /* ===== SIDEBAR TOC ===== */
+        .toc-sidebar {
+            position: sticky;
+            top: 90px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 18px;
+            padding: 1.2rem 1rem 1.5rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+            border: 1px solid var(--opg-gray-200);
+        }
+        .toc-sidebar::-webkit-scrollbar { width: 4px; }
+        .toc-sidebar::-webkit-scrollbar-thumb { background: var(--opg-gray-300); border-radius: 10px; }
+
+        .toc-sidebar .toc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--opg-gray-200);
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .toc-sidebar .toc-header h6 {
+            font-weight: 700;
+            color: var(--opg-primary);
+            margin: 0;
+            font-size: 0.9rem;
+            letter-spacing: -0.2px;
+        }
+        .toc-sidebar .toc-header h6 i { color: var(--opg-accent); margin-right: 6px; }
+        .toc-sidebar .toc-header .badge-toc {
+            font-size: 0.6rem;
+            background: var(--opg-accent);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 30px;
+        }
+
+        .toc-search {
+            width: 100%;
+            padding: 5px 12px;
+            border: 1px solid var(--opg-gray-200);
+            border-radius: 30px;
+            font-size: 0.78rem;
+            outline: none;
+            transition: border 0.2s;
+            margin-bottom: 8px;
+            background: var(--opg-gray-50);
+        }
+        .toc-search:focus { border-color: var(--opg-accent); }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .toc-list li { margin-bottom: 1px; }
+        .toc-list .toc-link {
+            display: block;
+            padding: 3px 8px 3px 12px;
+            font-size: 0.78rem;
+            color: var(--opg-gray-700);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            border-radius: 0 6px 6px 0;
+            transition: all 0.15s;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+        .toc-list .toc-link:hover {
+            color: var(--opg-accent);
+            border-left-color: var(--opg-accent);
+            background: var(--opg-gray-100);
+        }
+        .toc-list .toc-link.anexo-link {
+            font-weight: 500;
+            color: var(--opg-primary-light);
+        }
+        .toc-list .toc-link.anexo-link:hover { color: var(--opg-accent); }
+        .toc-list .toc-link.active {
+            color: var(--opg-accent);
+            border-left-color: var(--opg-accent);
+            background: #eff6ff;
+            font-weight: 600;
+        }
+        .toc-divider {
+            border: none;
+            border-top: 1px solid var(--opg-gray-200);
+            margin: 6px 0 8px;
+        }
+
+        /* ===== CONTENIDO ===== */
+        .content-card {
+            background: #fff;
+            border-radius: 22px;
+            padding: 2.2rem 2.5rem;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.04);
+            border: 1px solid var(--opg-gray-200);
+        }
+        @media (max-width: 768px) {
+            .content-card { padding: 1.4rem 1rem; }
+        }
+
+        /* ===== TIPOGRAFÍA ===== */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--opg-primary);
+            border-bottom: 4px solid var(--opg-accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+        @media (max-width: 576px) {
+            h1 { font-size: 1.6rem; }
+        }
+        h1 .subtitle {
+            display: block;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--opg-primary-light);
+            margin-top: 2px;
+        }
+
+        /* ===== TODOS LOS TÍTULOS con scroll-margin-top ===== */
+        h2, h3, h4, h5 {
+            scroll-margin-top: 85px;
+        }
+        @media (max-width: 768px) {
+            h2, h3, h4, h5 { scroll-margin-top: 75px; }
+        }
+        @media (max-width: 576px) {
+            h2, h3, h4, h5 { scroll-margin-top: 65px; }
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--opg-primary);
+            border-bottom: 2px solid var(--opg-gray-200);
+            padding-bottom: 0.4rem;
+            margin-top: 2.4rem;
+            letter-spacing: -0.02em;
+        }
+        @media (max-width: 576px) {
+            h2 { font-size: 1.4rem; }
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--opg-primary-light);
+            margin-top: 1.8rem;
+        }
+        @media (max-width: 576px) {
+            h3 { font-size: 1.15rem; }
+        }
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            color: var(--opg-gray-800);
+        }
+        h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1.2rem;
+        }
+        p {
+            line-height: 1.75;
+            margin-bottom: 1rem;
+            color: var(--opg-gray-800);
+        }
+
+        /* ===== LISTAS VERTICALES ===== */
+        ul, ol {
+            margin-bottom: 1.2rem;
+            padding-left: 1.6rem;
+        }
+        ul li, ol li {
+            margin-bottom: 0.4rem;
+            line-height: 1.6;
+            list-style-position: outside;
+            display: list-item !important;
+        }
+        ul, ol { display: block; }
+        ul ul, ol ol { margin-top: 0.3rem; margin-bottom: 0.3rem; }
+
+        blockquote {
+            background: var(--opg-gray-50);
+            border-left: 6px solid var(--opg-accent);
+            padding: 1rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: var(--opg-gray-700);
+            margin: 1.5rem 0;
+        }
+        blockquote p:last-child { margin-bottom: 0; }
+
+        .code-block {
+            background: var(--opg-gray-900);
+            color: #e2e8f0;
+            padding: 1rem 1.5rem;
+            border-radius: 14px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            margin: 1.2rem 0;
+        }
+        .code-block code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+        code {
+            background: var(--opg-gray-100);
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #0b1e33;
+        }
+
+        .anexo-box {
+            background: var(--opg-gray-50);
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.8rem 0;
+            border-left: 6px solid #475569;
+        }
+        .anexo-box h3 { margin-top: 0; }
+
+        .hr-divider {
+            border: none;
+            border-top: 3px dashed var(--opg-gray-200);
+            margin: 2.5rem 0;
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: var(--opg-gray-600);
+            border-top: 1px solid var(--opg-gray-200);
+            padding-top: 1.8rem;
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+        .text-accent { color: var(--opg-accent); }
+        .fw-600 { font-weight: 600; }
+
+        /* ===== TOC MÓVIL ===== */
+        .toc-collapse-btn {
+            background: var(--opg-primary);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        .toc-collapse-btn:hover { background: var(--opg-primary-light); color: #fff; }
+        .toc-collapse-btn i { margin-right: 8px; }
+        .toc-mobile-list a {
+            display: block;
+            padding: 4px 0 4px 12px;
+            text-decoration: none;
+            color: var(--opg-gray-700);
+            border-left: 3px solid transparent;
+            font-size: 0.82rem;
+            transition: all 0.1s;
+            cursor: pointer;
+        }
+        .toc-mobile-list a:hover {
+            color: var(--opg-accent);
+            border-left-color: var(--opg-accent);
+            background: var(--opg-gray-100);
+        }
+        .toc-mobile-list a.anexo-mobile { font-weight: 600; color: var(--opg-primary-light); }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--opg-gray-100); }
+        ::-webkit-scrollbar-thumb { background: var(--opg-gray-300); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--opg-gray-600); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            body { padding-top: 66px; }
+        }
+        @media (max-width: 768px) {
+            body { padding-top: 60px; }
+            .main-container { padding: 0 10px 30px; }
+        }
+        @media (max-width: 576px) {
+            body { padding-top: 56px; }
+            .navbar-opg .navbar-brand { font-size: 1rem; }
+            .navbar-opg .nav-link { font-size: 0.8rem; padding: 0.3rem 0.6rem; }
+            .btn-top { width: 42px; height: 42px; bottom: 18px; right: 18px; }
+            .btn-top i { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-opg fixed-top" id="mainNav">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#inicio">
+                <i class="bi bi-cpu"></i> OpenGaPpa
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link nav-link-close" href="#inicio"><i class="bi bi-house-door"></i> Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-close" href="#anexos"><i class="bi bi-paperclip"></i> Anexos</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-close" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});"><i class="bi bi-arrow-up"></i> Arriba</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== BOTÓN SUBIR ===== -->
+    <button class="btn-top" id="btnTop" onclick="window.scrollTo({top:0,behavior:'smooth'});" aria-label="Subir">
+        <i class="bi bi-chevron-up fs-4"></i>
+    </button>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <div class="main-container" id="inicio">
+        <div class="row g-4">
+
+            <!-- SIDEBAR TOC (desktop) -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="toc-sidebar">
+                    <div class="toc-header">
+                        <h6><i class="bi bi-list-ul"></i> Contenido</h6>
+                        <span class="badge-toc">v1.0</span>
+                    </div>
+                    <input class="toc-search" type="text" id="tocSearch" placeholder="🔍 Buscar..." />
+                    <ul class="toc-list" id="tocList">
+                        <li><a class="toc-link" href="#tit-prologo">Prólogo</a></li>
+                        <li><a class="toc-link" href="#tit-introduccion">Introducción</a></li>
+                        <li><a class="toc-link" href="#tit-parte1">Parte I · Filosofía</a></li>
+                        <li><a class="toc-link" href="#tit-parte2">Parte II · AI‑Assisted Domain Discovery</a></li>
+                        <li><a class="toc-link" href="#tit-parte3">Parte III · Ingeniería de Requerimientos</a></li>
+                        <li><a class="toc-link" href="#tit-parte4">Parte IV · Domain‑Driven Design</a></li>
+                        <li><a class="toc-link" href="#tit-parte5">Parte V · Spec‑Driven Development</a></li>
+                        <li><a class="toc-link" href="#tit-parte6">Parte VI · Framework OpenGaPpa</a></li>
+                        <li><a class="toc-link" href="#tit-parte7">Parte VII · Desarrollo Asistido por IA</a></li>
+                        <li><a class="toc-link" href="#tit-parte8">Parte VIII · Arquitectura</a></li>
+                        <li><a class="toc-link" href="#tit-parte9">Parte IX · Implementación</a></li>
+                        <li><a class="toc-link" href="#tit-parte10">Parte X · Evolución Continua</a></li>
+                        <li><a class="toc-link" href="#tit-epilogo">Epílogo</a></li>
+                        <hr class="toc-divider" />
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-a">Anexo A · Principios Rectores</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-b">Anexo B · opg_instructions</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-c">Anexo C · Skills Oficiales</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-d">Anexo D · Templates</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-e">Anexo E · Arquitecturas</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-f">Anexo F · Prompt Maestro</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-g">Anexo G · Caso ElectroPyme</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-h">Anexo H · GitHub Copilot</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-i">Anexo I · Glosario</a></li>
+                        <li><a class="toc-link anexo-link" href="#tit-anexo-j">Anexo J · Checklist</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <div class="col-lg-9">
+                <div class="content-card">
+
+                    <!-- Título -->
+                    <h1 id="tit-inicio">
+                        <i class="bi bi-book text-accent me-2"></i>OpenGaPpa (OPG Latam)
+                        <span class="subtitle">AI‑Native Engineering Framework · Versión 1.0</span>
+                    </h1>
+                    <p class="text-muted fs-5"><strong>Autor:</strong> J. Gabriel Eterovic S.</p>
+
+                    <!-- TOC móvil (collapse) -->
+                    <div class="d-lg-none mb-4">
+                        <button class="toc-collapse-btn" type="button" data-bs-toggle="collapse" data-bs-target="#tocMobile" aria-expanded="false" aria-controls="tocMobile">
+                            <i class="bi bi-list"></i> Ver tabla de contenido
+                        </button>
+                        <div class="collapse mt-3" id="tocMobile">
+                            <div class="card card-body bg-light" style="max-height:420px; overflow-y:auto; padding:0.8rem 1rem;">
+                                <div class="toc-mobile-list">
+                                    <a class="toc-mobile-close" href="#tit-prologo">Prólogo</a>
+                                    <a class="toc-mobile-close" href="#tit-introduccion">Introducción</a>
+                                    <a class="toc-mobile-close" href="#tit-parte1">Parte I · Filosofía</a>
+                                    <a class="toc-mobile-close" href="#tit-parte2">Parte II · AI‑Assisted Domain Discovery</a>
+                                    <a class="toc-mobile-close" href="#tit-parte3">Parte III · Ingeniería de Requerimientos</a>
+                                    <a class="toc-mobile-close" href="#tit-parte4">Parte IV · Domain‑Driven Design</a>
+                                    <a class="toc-mobile-close" href="#tit-parte5">Parte V · Spec‑Driven Development</a>
+                                    <a class="toc-mobile-close" href="#tit-parte6">Parte VI · Framework OpenGaPpa</a>
+                                    <a class="toc-mobile-close" href="#tit-parte7">Parte VII · Desarrollo Asistido por IA</a>
+                                    <a class="toc-mobile-close" href="#tit-parte8">Parte VIII · Arquitectura</a>
+                                    <a class="toc-mobile-close" href="#tit-parte9">Parte IX · Implementación</a>
+                                    <a class="toc-mobile-close" href="#tit-parte10">Parte X · Evolución Continua</a>
+                                    <a class="toc-mobile-close" href="#tit-epilogo">Epílogo</a>
+                                    <hr />
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-a">Anexo A · Principios Rectores</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-b">Anexo B · opg_instructions</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-c">Anexo C · Skills Oficiales</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-d">Anexo D · Templates</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-e">Anexo E · Arquitecturas</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-f">Anexo F · Prompt Maestro</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-g">Anexo G · Caso ElectroPyme</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-h">Anexo H · GitHub Copilot</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-i">Anexo I · Glosario</a>
+                                    <a class="anexo-mobile toc-mobile-close" href="#tit-anexo-j">Anexo J · Checklist</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== PRÓLOGO ==================== -->
+                    <section id="prologo">
+                        <h2 id="tit-prologo">Prólogo</h2>
+                        <p>La industria del software ha evolucionado de manera constante durante las últimas décadas. Sin embargo, a pesar de la aparición de nuevos lenguajes, frameworks, arquitecturas y metodologías, una gran parte de los proyectos continúa enfrentando los mismos problemas fundamentales:</p>
+                        <ul>
+                            <li>Requerimientos ambiguos.</li>
+                            <li>Modelos de negocio insuficientemente comprendidos.</li>
+                            <li>Arquitecturas desconectadas de la realidad operacional.</li>
+                            <li>Código difícil de mantener.</li>
+                            <li>Escasa trazabilidad entre la necesidad del negocio y la implementación técnica.</li>
+                            <li>Dependencia excesiva de tecnologías específicas.</li>
+                        </ul>
+                        <p>En muchos proyectos, el desarrollo comienza directamente desde la base de datos, las pantallas o los endpoints, sin haber comprendido adecuadamente el problema que se intenta resolver. Como consecuencia, el software termina representando decisiones técnicas en lugar de representar el conocimiento del negocio.</p>
+                        <p><strong>OpenGaPpa (OPG Latam)</strong> nace precisamente como respuesta a este problema. Este framework propone un cambio de paradigma: <em>el objetivo principal de un proyecto de software no es escribir código. El objetivo principal es comprender, estructurar, formalizar y automatizar el conocimiento del negocio.</em></p>
+                        <p>Bajo esta visión, el código deja de ser el punto de partida y pasa a convertirse en una consecuencia natural de un proceso de ingeniería correctamente ejecutado.</p>
+                        <p>El framework integra principios provenientes de: Domain‑Driven Design (DDD), Spec‑Driven Development, UML 2.5, Arquitectura Empresarial, Clean Architecture, Arquitectura Monolítica Modular, Arquitectura basada en Microservicios y Desarrollo Asistido por Inteligencia Artificial.</p>
+                    </section>
+
+                    <!-- ==================== INTRODUCCIÓN ==================== -->
+                    <section id="introduccion">
+                        <h2 id="tit-introduccion">Introducción</h2>
+                        <h3>¿Por qué existe este framework?</h3>
+                        <p>La aparición de herramientas como GitHub Copilot Agent, Cursor, Claude Code y ChatGPT ha cambiado radicalmente la forma en que se desarrolla software. Hoy es posible generar miles de líneas de código en pocos minutos. Sin embargo, la velocidad de generación no garantiza calidad.</p>
+                        <p>La mayoría de los problemas históricos del desarrollo de software continúan existiendo: requerimientos mal definidos, dominios insuficientemente modelados, reglas de negocio implícitas, documentación incompleta, arquitecturas inconsistentes. La Inteligencia Artificial acelera la implementación, pero no reemplaza la comprensión del negocio.</p>
+                        <h3>Objetivos del Framework</h3>
+                        <ul>
+                            <li><strong>Comprender el negocio:</strong> antes de diseñar cualquier solución tecnológica, es imprescindible comprender el dominio, los procesos, las reglas y las restricciones.</li>
+                            <li><strong>Formalizar el conocimiento:</strong> todo comportamiento relevante debe quedar formalizado mediante artefactos verificables y trazables.</li>
+                            <li><strong>Mantener trazabilidad:</strong> cada elemento implementado debe poder relacionarse con una necesidad concreta del negocio.</li>
+                            <li><strong>Reducir incertidumbre:</strong> la existencia de modelos explícitos disminuye la ambigüedad y facilita la evolución futura.</li>
+                            <li><strong>Aprovechar la Inteligencia Artificial:</strong> la IA debe utilizarse para acelerar el análisis, el diseño, la documentación y la implementación, sin perder control sobre el conocimiento generado.</li>
+                        </ul>
+                        <h3>Alcance</h3>
+                        <p>El framework ha sido diseñado para apoyar el desarrollo de: ERP, CRM, Sistemas de Inventario, Sistemas Comerciales, Soluciones SaaS, Portales Empresariales, Sistemas de Gestión Operacional, Aplicaciones Internas Corporativas y Plataformas de Integración. Puede utilizarse tanto en proyectos pequeños como en iniciativas empresariales de gran escala.</p>
+                    </section>
+
+                    <!-- ==================== PARTE I ==================== -->
+                    <section id="parte1">
+                        <h2 id="tit-parte1">Parte I · Filosofía OpenGaPpa</h2>
+                        <h3>Capítulo 1 · El Conocimiento Antes que el Código</h3>
+                        <p>Uno de los errores más frecuentes en la industria consiste en asumir que el desarrollo de software comienza cuando se crea la primera tabla o se escribe la primera línea de código. OpenGaPpa adopta una posición completamente distinta. Todo proyecto comienza con conocimiento. Antes de existir bases de datos, APIs, interfaces, frameworks o infraestructura, debe existir una comprensión clara del negocio. El software es únicamente una representación digital de dicho conocimiento. La calidad de una solución depende directamente de la calidad del conocimiento que la sustenta.</p>
+
+                        <h3>Capítulo 2 · El Negocio es la Fuente de Verdad</h3>
+                        <p>Toda organización posee objetivos, procesos, reglas, restricciones, eventos y excepciones. Estos elementos existen independientemente del software. El propósito de la ingeniería de software consiste en descubrirlos, comprenderlos y representarlos correctamente. <strong>Ninguna decisión técnica debe tomarse sin comprender previamente la realidad del negocio.</strong></p>
+
+                        <h3>Capítulo 3 · El Dominio Representa la Realidad</h3>
+                        <p>Domain‑Driven Design constituye la disciplina central del framework. El dominio representa el conocimiento compartido acerca de cómo funciona una organización. A través del dominio se identifican conceptos relevantes, entidades, Value Objects, comportamientos, reglas, invariantes, eventos, Aggregates y Bounded Contexts. El dominio no describe software; describe la realidad. La función del software consiste en implementar dicha realidad.</p>
+
+                        <h3>Capítulo 4 · Las Specs Representan el Comportamiento</h3>
+                        <p>Comprender el dominio no es suficiente. También es necesario formalizar cómo debe comportarse el sistema. OpenGaPpa adopta Spec‑Driven Development. Una Spec representa un contrato funcional explícito que define objetivo, actores, reglas, precondiciones, flujos, errores, eventos y postcondiciones. Toda implementación debe derivarse desde las Specs, nunca al revés.</p>
+
+                        <h3>Capítulo 5 · La IA como Acelerador de Ingeniería</h3>
+                        <p>La Inteligencia Artificial representa una de las transformaciones más importantes en la historia del desarrollo de software. Sin embargo, OpenGaPpa establece una diferencia fundamental: la IA no sustituye al dominio, ni a las Specs, ni a la arquitectura. La IA acelera la producción de conocimiento y la implementación de soluciones. Debe utilizarse como una herramienta de apoyo a la ingeniería y no como un reemplazo del pensamiento arquitectónico.</p>
+
+                        <h3>Capítulo 6 · Trazabilidad Completa</h3>
+                        <p>Toda solución desarrollada bajo este framework debe mantener trazabilidad entre: Negocio → Dominio → Caso de Uso → Spec → UML → Modelo Relacional → API → Código → Pruebas. La trazabilidad permite comprender el impacto de cualquier cambio y facilita la evolución sostenible.</p>
+
+                        <h3>Capítulo 7 · Regla Suprema de OpenGaPpa</h3>
+                        <p>OpenGaPpa adopta una regla fundamental: <strong>Nunca comenzar por el código. Nunca comenzar por la base de datos. Nunca comenzar por las pantallas.</strong> Siempre comenzar por: Negocio → Dominio → Specs → Arquitectura → Implementación. El dominio representa la realidad, las Specs representan el comportamiento, la arquitectura representa la solución y el código representa la implementación.</p>
+                    </section>
+
+                    <!-- ==================== PARTE II ==================== -->
+                    <section id="parte2">
+                        <h2 id="tit-parte2">Parte II · AI‑Assisted Domain Discovery</h2>
+                        <h3>Capítulo 8 · La aparición de la IA en la Ingeniería de Software</h3>
+                        <p>Durante décadas, el desarrollo de software se apoyó principalmente en la experiencia humana. La aparición de herramientas basadas en IA generativa ha modificado este escenario. Sistemas como GitHub Copilot Agent, Cursor, Claude Code, ChatGPT y Windsurf han demostrado capacidades que van mucho más allá de la generación de código. Pueden analizar documentación, identificar patrones arquitectónicos, generar modelos de dominio, proponer estructuras de datos, construir APIs, generar pruebas y elaborar documentación técnica. Sin embargo, muchas organizaciones han asumido que la IA elimina la necesidad del análisis y del modelado del negocio. La realidad es exactamente la contraria: mientras más poderosa es la IA, más importante se vuelve la calidad del conocimiento que recibe. OpenGaPpa adopta una visión diferente: la IA no reemplaza la ingeniería, la amplifica; no reemplaza el análisis, lo acelera; no reemplaza el conocimiento, ayuda a descubrirlo y formalizarlo.</p>
+
+                        <h3>Capítulo 9 · Qué es AI‑Assisted Domain Discovery</h3>
+                        <p>OpenGaPpa define AI‑Assisted Domain Discovery como un proceso de descubrimiento del dominio en el cual la IA propone un modelo inicial basado en patrones conocidos y conocimiento acumulado, mientras que los expertos del negocio validan, corrigen y enriquecen dicho modelo hasta alcanzar una representación adecuada de la realidad operacional. La IA deja de ser únicamente una herramienta de implementación y se convierte en un participante activo del proceso de descubrimiento.</p>
+
+                        <h3>Capítulo 10 · La IA Propone, el Negocio Valida</h3>
+                        <p>Este principio constituye el núcleo del enfoque. La IA genera una primera aproximación; el negocio valida; la IA ajusta; el negocio corrige; la IA refina nuevamente. Este ciclo reduce significativamente el tiempo necesario para alcanzar un modelo de dominio útil. <strong>La IA puede proponer. El negocio siempre tiene la última palabra.</strong></p>
+
+                        <h3>Capítulo 11 · Generación Automática del Dominio Base</h3>
+                        <p>Ante la solicitud de construir un ERP para ventas de productos electrónicos, un agente entrenado puede identificar automáticamente conceptos como Producto, Cliente, Proveedor, Venta, Compra, Inventario, y también Value Objects como Precio, Dinero, Cantidad, Porcentaje, e incluso proponer Bounded Contexts. OpenGaPpa considera este dominio inicial como <strong>Dominio Base</strong>, que no representa la verdad absoluta sino una hipótesis inicial de trabajo.</p>
+
+                        <h3>Capítulo 12 · Gestión de Supuestos</h3>
+                        <p>Todo modelo generado automáticamente contiene supuestos no validados. OpenGaPpa establece que todo agente debe declarar explícitamente los supuestos utilizados, diferenciando entre <strong>Hechos Confirmados</strong> (información validada) y <strong>Supuestos</strong> (información inferida). Ningún supuesto debe considerarse definitivo hasta ser validado.</p>
+
+                        <h3>Capítulo 13 · Refinamiento Iterativo del Dominio</h3>
+                        <p>El descubrimiento del dominio no es una actividad única, sino un proceso continuo de refinamiento: Descripción Inicial → Dominio Base → Declaración de Supuestos → Validación del Negocio → Correcciones → Dominio Refinado → Nuevos Descubrimientos → Refinamiento Continuo. El dominio es un artefacto evolutivo, nunca debe asumirse como completamente terminado.</p>
+
+                        <h3>Capítulo 14 · Integración con DDD y Spec‑Driven Development</h3>
+                        <p>AI‑Assisted Domain Discovery acelera las etapas previas a DDD y Spec‑Driven Development. La relación es: AI‑Assisted Domain Discovery → DDD → Spec‑Driven Development → Arquitectura → Implementación → Testing. Cada disciplina cumple un propósito específico. <strong>La IA acelera el descubrimiento del conocimiento; DDD estructura dicho conocimiento; Spec‑Driven Development formaliza el comportamiento; la arquitectura organiza la solución; el código materializa la implementación.</strong></p>
+                    </section>
+
+                    <!-- ==================== PARTE III ==================== -->
+                    <section id="parte3">
+                        <h2 id="tit-parte3">Parte III · Ingeniería de Requerimientos Top‑Down</h2>
+                        <p><em>Método oficial de descubrimiento y refinamiento de dominio</em></p>
+                        <h3>Capítulo 15 · ¿Qué es la Ingeniería de Requerimientos Top‑Down?</h3>
+                        <p>Es una metodología que parte desde la estrategia del negocio y desciende gradualmente hacia los detalles operacionales y técnicos. El principio fundamental es: <strong>Ninguna decisión técnica debe tomarse sin comprender primero el contexto empresarial que la origina.</strong> Flujo: Negocio → Procesos → Dominio → Reglas → Comportamiento → Specs → Arquitectura → Implementación.</p>
+
+                        <h3>Capítulo 16 · Nivel 1 — Comprensión Estratégica del Negocio</h3>
+                        <p>Se responde preguntas fundamentales sobre la organización, mercado, problema y objetivos. El objetivo es comprender el contexto empresarial, todavía no se modela software.</p>
+
+                        <h3>Capítulo 17 · Nivel 2 — Descubrimiento de Procesos de Negocio</h3>
+                        <p>Se identifican los procesos principales (Ventas, Compras, Inventario, Cobranza, Garantías, Facturación, Despacho) y para cada uno se determina inicio, participantes, actividades, decisiones, finalización y excepciones. El resultado esperado es un mapa completo de procesos.</p>
+
+                        <h3>Capítulo 18 · Nivel 3 — Descubrimiento del Dominio</h3>
+                        <p>Se construye el Lenguaje Ubicuo, vocabulario compartido entre negocio, analistas, arquitectos, desarrolladores y agentes de IA. Se identifican conceptos, estados, eventos y términos ambiguos. La calidad del dominio depende directamente de la calidad del lenguaje ubicuo.</p>
+
+                        <h3>Capítulo 19 · Nivel 4 — Descubrimiento de Entidades y Value Objects</h3>
+                        <p>Se distinguen Entidades (con identidad propia, evolucionan) y Value Objects (definidos por sus atributos, inmutables, sin identidad). Ejemplos: Cliente, Producto (entidades); Precio, Dirección (Value Objects).</p>
+
+                        <h3>Capítulo 20 · Nivel 5 — Descubrimiento de Reglas, Invariantes y Eventos</h3>
+                        <p>Se documentan reglas de negocio, invariantes (condiciones que nunca pueden romperse) y eventos (hechos relevantes del negocio como VentaConfirmada, CompraRecibida).</p>
+
+                        <h3>Capítulo 21 · Nivel 6 — Aggregates y Bounded Contexts</h3>
+                        <p>Los Aggregates definen límites de consistencia transaccional. Los Bounded Contexts dividen el dominio en áreas coherentes (Ventas, Compras, Inventario, Facturación, Clientes), y son la base para la arquitectura futura.</p>
+
+                        <h3>Capítulo 22 · Nivel 7 — Casos de Uso, Specs y Preparación para la Arquitectura</h3>
+                        <p>Se formalizan Casos de Uso y Specs, que definen objetivo, actores, reglas, invariantes, precondiciones, flujo principal, flujos alternativos, eventos y postcondiciones. Cuando el dominio y las Specs han sido validados, el proyecto está preparado para iniciar el diseño UML, modelo relacional, API, arquitectura, implementación y testing.</p>
+                    </section>
+
+                    <!-- ==================== PARTE IV ==================== -->
+                    <section id="parte4">
+                        <h2 id="tit-parte4">Parte IV · Domain‑Driven Design (DDD)</h2>
+                        <p><em>El Dominio como Centro de la Ingeniería de Software</em></p>
+                        <h3>Capítulo 23 · Fase 1 — ¿Por Qué Nació Domain‑Driven Design?</h3>
+                        <p>Eric Evans observó que los proyectos más exitosos compartían que el software reflejaba fielmente el dominio del negocio. DDD propone que el diseño del software debe estar guiado por el conocimiento del dominio y no por la tecnología. Problema tradicional: Negocio → Base de Datos → Pantallas → Código. Propuesta DDD: Negocio → Dominio → Modelo → Arquitectura → Código.</p>
+
+                        <h3>Capítulo 24 · Fase 2 — Descubrimiento del Dominio</h3>
+                        <p>Comprender cómo funciona realmente la organización: conceptos, procesos, reglas, restricciones, eventos, excepciones. Se busca hacer visible el conocimiento implícito.</p>
+
+                        <h3>Capítulo 25 · Fase 3 — Modelo Conceptual</h3>
+                        <p>Construir una representación conceptual que describa la realidad, no el software. Ejemplo: Cliente realiza Venta contiene Producto. Reduce ambigüedad, facilita comunicación y sirve como base para DDD.</p>
+
+                        <h3>Capítulo 26 · Fase 4 — Entidades</h3>
+                        <p>Objetos con identidad propia, evolucionan con el tiempo y pueden cambiar de estado. Ejemplo: Cliente #15 y Cliente #78 son entidades diferentes aunque tengan el mismo nombre.</p>
+
+                        <h3>Capítulo 27 · Fase 5 — Value Objects</h3>
+                        <p>No poseen identidad, son inmutables y se comparan por valor. Ejemplos: Precio, Cantidad, Dirección, CorreoElectrónico. Mejoran expresividad, reducen errores y encapsulan validaciones.</p>
+
+                        <h3>Capítulo 28 · Fase 6 — Comportamientos y Reglas de Negocio</h3>
+                        <p>DDD no modela únicamente datos, modela comportamiento. Las entidades deben expresar comportamiento (ej. Venta.confirmar(), anular(), calcularTotal()). Las reglas de negocio pertenecen al dominio, no a la interfaz ni a la base de datos.</p>
+
+                        <h3>Capítulo 29 · Fase 7 — Invariantes</h3>
+                        <p>Condiciones que nunca pueden romperse: Stock >= 0, Venta debe contener al menos un producto, Precio > 0. Protegen la integridad del negocio. <strong>Toda invariante debe identificarse antes de diseñar la persistencia.</strong></p>
+
+                        <h3>Capítulo 30 · Fase 8 — Aggregates</h3>
+                        <p>Conjunto de objetos que deben mantenerse consistentes como una unidad. Poseen un Aggregate Root (raíz). Ejemplo: Venta (root) con DetalleVenta. Los cambios se realizan siempre a través del Aggregate Root.</p>
+
+                        <h3>Capítulo 31 · Fase 9 — Bounded Contexts</h3>
+                        <p>Límite semántico dentro del dominio. Cada contexto tiene lenguaje, reglas y modelo propio. Ejemplo: Ventas, Compras, Inventario, Facturación, Clientes. <strong>La arquitectura debe derivarse desde los Bounded Contexts, nunca al revés.</strong></p>
+                    </section>
+
+                    <!-- ==================== PARTE V ==================== -->
+                    <section id="parte5">
+                        <h2 id="tit-parte5">Parte V · Spec‑Driven Development</h2>
+                        <p><em>Formalizando el Comportamiento del Negocio</em></p>
+                        <h3>Capítulo 32 · Fase 10 — ¿Qué es una Spec?</h3>
+                        <p>Una Spec es una descripción formal del comportamiento esperado de una funcionalidad. Elimina ambigüedades. Responde qué se desea lograr, quién participa, condiciones, fallos, eventos y resultados. Una Spec transforma una necesidad en comportamiento formal.</p>
+
+                        <h3>Capítulo 33 · Fase 11 — Anatomía de una Spec</h3>
+                        <p>Estructura estándar: Identificación (SPEC‑VENTA‑001), Objetivo, Actores, Precondiciones, Flujo Principal, Flujos Alternativos, Reglas de Negocio, Eventos, Postcondiciones, Auditoría.</p>
+
+                        <h3>Capítulo 34 · Fase 12 — Casos de Uso</h3>
+                        <p>Los Casos de Uso representan objetivos de los actores. Deben utilizar entidades, Value Objects, reglas y eventos descubiertos en DDD. Los Casos de Uso describen intención, las Specs describen comportamiento.</p>
+
+                        <h3>Capítulo 35 · Fase 13 — Eventos de Dominio</h3>
+                        <p>Hechos importantes que ya ocurrieron (VentaConfirmada, CompraRecibida, etc.). Son inmutables, tienen significado para el negocio y pueden disparar otros procesos. Permiten desacoplar procesos.</p>
+
+                        <h3>Capítulo 36 · Fase 14 — Transformación de Specs a UML</h3>
+                        <p>Desde las Specs se pueden generar automáticamente diagramas de Casos de Uso, Secuencia, Clases y Componentes. Los diagramas deben derivarse de las Specs, nunca inventarse manualmente.</p>
+
+                        <h3>Capítulo 37 · Transformación de Specs a Modelo Relacional</h3>
+                        <p>Las Specs permiten descubrir persistencia. Ejemplo: Spec "Registrar Venta" → entidades Venta, DetalleVenta, Cliente, Producto → modelo relacional. La base de datos emerge del dominio, no se diseña de forma aislada.</p>
+
+                        <h3>Capítulo 38 · Transformación de Specs a API</h3>
+                        <p>Spec "Registrar Venta" → POST /ventas; Spec "Consultar Venta" → GET /ventas/{id}. Las APIs representan comportamiento, no tablas.</p>
+
+                        <h3>Capítulo 39 · Transformación de Specs a Testing</h3>
+                        <p>Las pruebas se derivan directamente desde las Specs. Escenarios válidos e inválidos. La cobertura funcional surge naturalmente desde las Specs.</p>
+
+                        <h3>Capítulo 40 · Fase 15 — Proyecto Integrador</h3>
+                        <p>Flujo completo: Negocio → Ingeniería de Requerimientos → AI‑Assisted Domain Discovery → DDD → Casos de Uso → Specs → UML → Modelo Relacional → API → Arquitectura → Código → Testing. El sistema completo se construye manteniendo trazabilidad desde el negocio hasta la implementación.</p>
+
+                        <h3>Capítulo 41 · Las Specs como Fuente de Verdad</h3>
+                        <p><strong>Las Specs constituyen la fuente oficial de comportamiento del sistema.</strong> UML, APIs, Tests y Código derivan de Specs. Nunca debe ocurrir el proceso inverso.</p>
+                    </section>
+
+                    <!-- ==================== PARTE VI ==================== -->
+                    <section id="parte6">
+                        <h2 id="tit-parte6">Parte VI · Framework OpenGaPpa</h2>
+                        <p><em>Transformando la Metodología en un Sistema Reutilizable de Ingeniería</em></p>
+                        <h3>Capítulo 42 · ¿Qué es el Framework OpenGaPpa?</h3>
+                        <p>Es un conjunto organizado de principios, instrucciones, Skills, Templates, Arquitecturas y reglas de trabajo para construir soluciones empresariales de forma consistente y trazable. Su propósito es evitar que cada proyecto comience desde cero.</p>
+
+                        <h3>Capítulo 43 · Estructura General del Framework</h3>
+                        <p>Se organiza en cinco bloques: Instructions → Skills → Templates → Arquitecturas → Proyectos. Cada bloque cumple una responsabilidad específica.</p>
+
+                        <h3>Capítulo 44 · Instructions</h3>
+                        <p>Documento <code>opg_instructions.md</code> que define filosofía corporativa, estándares, convenciones, restricciones, principios arquitectónicos y criterios de calidad. Aplican a todos los proyectos.</p>
+
+                        <h3>Capítulo 45 · Skills</h3>
+                        <p>Conocimiento especializado reutilizable. Skills base: <code>skill_ddd.md</code>, <code>skill_spec_driven.md</code>, <code>skill_uml.md</code>, <code>skill_plantuml.md</code>, <code>skill_python_flask.md</code>, <code>skill_sqlite.md</code>, <code>skill_testing.md</code>, <code>skill_ai_assisted_development.md</code>. Las Skills describen <em>cómo hacer algo</em>; las Instructions describen <em>qué principios deben respetarse</em>.</p>
+
+                        <h3>Capítulo 46 · Templates</h3>
+                        <p>Plantillas oficiales: <code>template_spec.md</code>, <code>template_caso_uso.md</code>, <code>template_adr.md</code>. Uniformidad, menor ambigüedad, automatización y compatibilidad con IA.</p>
+
+                        <h3>Capítulo 47 · Arquitecturas</h3>
+                        <p>Arquitecturas base: <code>architecture_monolith.md</code> y <code>architecture_microservices.md</code>. La arquitectura no se selecciona por preferencia personal, debe derivarse desde el dominio y los Bounded Contexts. <strong>Comenzar simple, evolucionar cuando exista evidencia.</strong></p>
+
+                        <h3>Capítulo 48 · Repositorio Corporativo</h3>
+                        <p>Estructura recomendada: <code>opg-engineering-framework/</code> con carpetas <code>instructions/</code>, <code>skills/</code>, <code>templates/</code>, <code>architectures/</code>, <code>examples/</code> y <code>manual/</code>. Control de versiones, reutilización, fuente única de verdad.</p>
+
+                        <h3>Capítulo 49 · Integración con GitHub Copilot Agent</h3>
+                        <p>Jerarquía de contexto: Instructions → Skills → Templates → Specs → Prompt. El prompt debe ser el elemento más pequeño; la mayor parte del conocimiento reside en el framework. Prompts más cortos, mayor consistencia.</p>
+
+                        <h3>Capítulo 50 · Gobernanza Metodológica</h3>
+                        <p>Se permiten nuevas Skills, Templates, Arquitecturas y estándares, pero ninguna modificación debe romper DDD, Spec‑Driven Development, trazabilidad o compatibilidad con IA. La evolución debe ser incremental, nunca disruptiva.</p>
+
+                        <h3>Capítulo 51 · Ciclo Oficial de Desarrollo</h3>
+                        <p>Negocio → AI‑Assisted Domain Discovery → Ingeniería de Requerimientos → DDD → Casos de Uso → Specs → UML → Arquitectura → Implementación → Testing → Despliegue → Evolución Continua.</p>
+
+                        <h3>Capítulo 52 · Framework y Proyectos</h3>
+                        <p>Cada proyecto hereda el framework. Ejemplo: ERP Electrónica → Framework OpenGaPpa; CRM Inmobiliaria → Framework OpenGaPpa; Sistema de Inventario → Framework OpenGaPpa. Todos comparten lenguaje, procesos, artefactos y calidad.</p>
+                    </section>
+
+                    <!-- ==================== PARTE VII ==================== -->
+                    <section id="parte7">
+                        <h2 id="tit-parte7">Parte VII · Desarrollo Asistido por Inteligencia Artificial</h2>
+                        <p><em>La Evolución de la Ingeniería de Software en la Era de los Agentes Inteligentes</em></p>
+                        <h3>Capítulo 53 · La Era de los Agentes de IA</h3>
+                        <p>La tercera generación de agentes (GitHub Copilot Agent, Cursor, Claude Code, ChatGPT) puede razonar sobre sistemas completos: dominio, Specs, UML, base de datos, API, código, pruebas. Se pasa de una IA enfocada en programación a una IA orientada a ingeniería.</p>
+
+                        <h3>Capítulo 54 · GitHub Copilot Agent</h3>
+                        <p>Actúa como asistente de análisis, diseño, programación, testing y documentación. Puede analizar repositorios completos, modificar múltiples archivos, crear módulos, actualizar pruebas, refactorizar. <strong>No debe considerarse una fuente de verdad; la fuente de verdad continúa siendo el negocio, el dominio y las Specs.</strong></p>
+
+                        <h3>Capítulo 55 · Cursor</h3>
+                        <p>Combina editor, agente IA, navegación contextual y comprensión de repositorios. Especialmente útil para refactorizaciones complejas, exploración de código existente y evolución de sistemas grandes.</p>
+
+                        <h3>Capítulo 56 · Claude Code</h3>
+                        <p>Destaca por su capacidad de razonamiento arquitectónico: análisis profundo, comprensión de dominios complejos, evaluación de trade‑offs y generación de documentación. Útil para diseño de dominio, revisión de arquitectura, definición de Specs y análisis de impacto.</p>
+
+                        <h3>Capítulo 57 · ChatGPT</h3>
+                        <p>Cumple un rol complementario: descubrimiento de dominio, ingeniería de requerimientos, elaboración de documentación, diseño metodológico y capacitación. Especialmente útil durante Discovery, DDD, Spec‑Driven, Arquitectura y Documentación.</p>
+
+                        <h3>Capítulo 58 · skill_ai_assisted_development.md</h3>
+                        <p>Define cómo interactuar con los agentes de IA. Principio fundamental: la IA no reemplaza el negocio, el dominio ni las Specs; acelera el descubrimiento, modelado, formalización e implementación. <strong>Nunca solicitar código como primera actividad; siempre comenzar por dominio → supuestos → Specs → arquitectura → código.</strong></p>
+
+                        <h3>Capítulo 59 · Arquitectura de Contexto</h3>
+                        <p>Jerarquía de contexto: Instructions → Skills → Templates → Specs → Prompt. Prompts más pequeños, mayor consistencia y reutilización.</p>
+
+                        <h3>Capítulo 60 · AI‑Assisted Domain Discovery en la Práctica</h3>
+                        <p>Paso 1: descripción inicial. Paso 2: la IA propone entidades, Value Objects, Aggregates, Bounded Contexts, Casos de Uso. Paso 3: la IA declara supuestos. Paso 4: el negocio valida. Paso 5: la IA refina. Resultado: dominio validado.</p>
+
+                        <h3>Capítulo 61 · Evolución Guiada por Reglas de Negocio</h3>
+                        <p>Los cambios deben expresarse en lenguaje de negocio, no en términos técnicos. Flujo: Nueva Regla → Impacto en Dominio → Impacto en Specs → Impacto en Arquitectura → Impacto en Código → Impacto en Testing.</p>
+
+                        <h3>Capítulo 62 · Gobernanza de Agentes IA</h3>
+                        <p>Principios: la IA no toma decisiones de negocio; todo supuesto debe declararse; toda modificación mantiene trazabilidad; las Specs son la fuente oficial; toda propuesta debe ser auditable. La IA debe indicar qué cambió, por qué, qué archivos modificó y qué riesgos identificó.</p>
+
+                        <h3>Capítulo 63 · El Nuevo Rol del Ingeniero de Software</h3>
+                        <p>Antes: Analizar, Diseñar, Programar, Probar. Ahora: Descubrir, Modelar, Formalizar, Gobernar, Validar, Evolucionar. La programación deja de ser el centro; el conocimiento se transforma en el activo principal.</p>
+                    </section>
+
+                    <!-- ==================== PARTE VIII ==================== -->
+                    <section id="parte8">
+                        <h2 id="tit-parte8">Parte VIII · Arquitectura de Software</h2>
+                        <p><em>Transformando el Conocimiento en Soluciones Técnicas Sostenibles</em></p>
+                        <h3>Capítulo 64 · ¿Qué es Arquitectura de Software?</h3>
+                        <p>Define la estructura fundamental de una solución: componentes, responsabilidades, relaciones, dependencias, restricciones. Facilita evolución, mantenibilidad, escalabilidad y comprensión. <strong>No confundir arquitectura con tecnología.</strong> La arquitectura es organización del conocimiento.</p>
+
+                        <h3>Capítulo 65 · Arquitectura Guiada por el Dominio</h3>
+                        <p><strong>La arquitectura debe emerger desde el dominio.</strong> Antipatrón: Framework → Base de Datos → Pantallas → Negocio. Enfoque correcto: Dominio → Bounded Contexts → Arquitectura → Tecnología.</p>
+
+                        <h3>Capítulo 66 · Monolito Modular</h3>
+                        <p>Arquitectura base de OpenGaPpa. Comenzar simple. La mayoría de los sistemas empresariales no requieren microservicios en sus primeras etapas. Estructura: Ventas, Compras, Inventario, Clientes, Reportes (cada módulo es un Bounded Context). <strong>Todo nuevo proyecto debe comenzar como Monolito Modular salvo evidencia técnica que indique lo contrario.</strong></p>
+
+                        <h3>Capítulo 67 · Arquitectura por Capas</h3>
+                        <p>Capas: Presentación → Aplicación → Dominio → Infraestructura.</p>
+
+                        <h3>Capítulo 68 · Clean Architecture</h3>
+                        <p>Las dependencias deben apuntar hacia el dominio. Dirección correcta: Infraestructura → Aplicación → Dominio. El dominio nunca debe depender de la infraestructura.</p>
+
+                        <h3>Capítulo 69 · Bounded Contexts como Base Arquitectónica</h3>
+                        <p>Cada contexto puede transformarse en módulo, servicio o microservicio. La arquitectura deja de organizarse por tablas y comienza a organizarse por negocio.</p>
+
+                        <h3>Capítulo 70 · Arquitectura de APIs</h3>
+                        <p>Las APIs derivan de las Specs. Correcto: Spec → Caso de Uso → Endpoint. Incorrecto: Tabla → Endpoint.</p>
+
+                        <h3>Capítulo 71 · Persistencia Guiada por el Dominio</h3>
+                        <p>Flujo correcto: Dominio → Entidades → Modelo Relacional. Evita bases de datos sobredimensionadas, relaciones innecesarias y acoplamiento excesivo.</p>
+
+                        <h3>Capítulo 72 · ADR — Architecture Decision Records</h3>
+                        <p>Registra contexto, problema, alternativas, decisión y consecuencias. Ejemplo: ADR‑001 adopción de Monolito Modular como arquitectura inicial.</p>
+
+                        <h3>Capítulo 73 · Evolución hacia Microservicios</h3>
+                        <p>Primero Monolito Modular, luego microservicios solo cuando exista evidencia (escalabilidad independiente, equipos autónomos, alta complejidad, despliegues independientes). <strong>No dividir prematuramente.</strong></p>
+
+                        <h3>Capítulo 74 · Arquitectura y Agentes de IA</h3>
+                        <p>La IA debe comprender dominio, Specs, UML, arquitectura y código como una única cadena de trazabilidad. Permite modificaciones coherentes, menor riesgo y evolución controlada.</p>
+
+                        <h3>Capítulo 75 · Arquitectura de Referencia OpenGaPpa</h3>
+                        <p>Recomendada para PyMEs: Monolito Modular + DDD + Spec‑Driven + Flask + SQLite + GitHub Copilot Agent. Estructura conceptual con módulos (Ventas, Compras, Inventario) cada uno con dominio, casos de uso, API y persistencia.</p>
+                    </section>
+
+                    <!-- ==================== PARTE IX ==================== -->
+                    <section id="parte9">
+                        <h2 id="tit-parte9">Parte IX · Implementación</h2>
+                        <p><em>Materializando el Dominio, las Specs y la Arquitectura</em></p>
+                        <h3>Capítulo 76 · Principios de Implementación</h3>
+                        <ul>
+                            <li><strong>El código implementa el dominio:</strong> los conceptos provienen del dominio, no se inventan en la base de datos.</li>
+                            <li><strong>Las Specs son la fuente de verdad:</strong> toda funcionalidad debe trazarse a una Spec.</li>
+                            <li><strong>El código debe ser explícito:</strong> evitar magia, acoplamiento oculto, configuraciones excesivas.</li>
+                            <li><strong>La simplicidad tiene prioridad:</strong> la complejidad debe justificarse.</li>
+                        </ul>
+
+                        <h3>Capítulo 77 · Stack Tecnológico de Referencia</h3>
+                        <p>Backend: Python 3.13+, Flask, SQLite (punto de partida, evolución a PostgreSQL cuando sea necesario). Frontend: HTML, CSS, JavaScript. APIs: REST. Testing: Pytest. IA: GitHub Copilot Agent.</p>
+
+                        <h3>Capítulo 78 · Estructura de Proyecto</h3>
+                        <p>Debe reflejar el dominio, no la base de datos. Ejemplo: <code>erp_electronica/</code> con carpetas <code>app/ventas/</code>, <code>app/compras/</code>, <code>app/inventario/</code>, etc. Los módulos deben alinearse con los Bounded Contexts.</p>
+
+                        <h3>Capítulo 79 · Implementación del Dominio</h3>
+                        <p>El dominio contiene entidades, Value Objects, reglas, eventos y Aggregates. El dominio no debe depender de Flask, SQLite, APIs ni frameworks. Mayor mantenibilidad y reutilización.</p>
+
+                        <h3>Capítulo 80 · Implementación de Casos de Uso</h3>
+                        <p>Los Casos de Uso materializan las Specs. Ejemplo: <code>RegistrarVentaUseCase</code>. Responsabilidades: validar reglas, coordinar entidades, generar eventos, persistir cambios. No deben contener lógica de interfaz.</p>
+
+                        <h3>Capítulo 81 · Implementación de APIs REST</h3>
+                        <p>Toda API debe derivarse de una Spec. Ejemplo: Spec "Registrar Venta" → POST /ventas; Spec "Consultar Venta" → GET /ventas/{id}. No crear endpoints sin justificación funcional.</p>
+
+                        <h3>Capítulo 82 · Persistencia</h3>
+                        <p>Flujo correcto: Dominio → Entidades → Modelo Relacional → SQLite. La base de datos deja de gobernar el diseño. Las tablas representan conceptos del dominio.</p>
+
+                        <h3>Capítulo 83 · Eventos de Dominio</h3>
+                        <p>Permiten desacoplar procesos. Ejemplo: VentaConfirmada → Actualizar Stock, Generar Reporte, Registrar Auditoría. Mayor extensibilidad y menor acoplamiento.</p>
+
+                        <h3>Capítulo 84 · Implementación Guiada por Specs</h3>
+                        <p>Secuencia: Spec → Caso de Uso → API → Persistencia → Testing. Antipatrón: Código → Documentación. Patrón correcto: Spec → Código.</p>
+
+                        <h3>Capítulo 85 · Testing</h3>
+                        <p>Toda Spec debe poseer pruebas asociadas. Tipos: unitarias, integración, aceptación. <strong>No probar implementación, probar comportamiento.</strong></p>
+
+                        <h3>Capítulo 86 · GitHub Copilot Agent Durante la Implementación</h3>
+                        <p>Actúa como acelerador: genera código, pruebas, documentación y actualiza artefactos. No debe inventar reglas, alterar Specs ni modificar el dominio sin autorización. Flujo recomendado: Spec → Prompt → Copilot → Implementación.</p>
+
+                        <h3>Capítulo 87 · ERP de Referencia OpenGaPpa</h3>
+                        <p>ElectroPyme ERP con contextos: Ventas, Compras, Inventario, Clientes, Proveedores, Reportes. Sirve como ejemplo práctico para DDD, Specs, Arquitectura e Implementación.</p>
+
+                        <h3>Capítulo 88 · Documentación Continua</h3>
+                        <p>La documentación debe evolucionar junto al sistema: DDD, Specs, UML, ADR, API, Testing. La documentación es parte del producto, no un entregable separado.</p>
+
+                        <h3>Capítulo 89 · Calidad de Implementación</h3>
+                        <p>La calidad se mide por alineación con el dominio, cumplimiento de Specs, mantenibilidad, trazabilidad y capacidad de evolución, no por cantidad de código.</p>
+
+                        <h3>Capítulo 90 · Implementación como Resultado de la Ingeniería</h3>
+                        <p>El software es el resultado visible de una cadena mucho más amplia: Negocio → Dominio → Specs → Arquitectura → Implementación. Cuando esta cadena se respeta, el software refleja la realidad, los cambios son predecibles, la IA colabora eficazmente y la evolución es sostenible.</p>
+                    </section>
+
+                    <!-- ==================== PARTE X ==================== -->
+                    <section id="parte10">
+                        <h2 id="tit-parte10">Parte X · Evolución Continua</h2>
+                        <p><em>Gobernando el Cambio en Sistemas Empresariales</em></p>
+                        <h3>Capítulo 91 · El Software como Sistema Vivo</h3>
+                        <p>Los sistemas empresariales no son productos estáticos, son organismos digitales que evolucionan con la organización. El cambio es la norma, no la excepción. La arquitectura debe diseñarse considerando esta realidad desde el primer día.</p>
+
+                        <h3>Capítulo 92 · El Origen de Todo Cambio</h3>
+                        <p>Todo cambio debe comenzar en el negocio. Antipatrón: "Necesitamos modificar la tabla". Correcto: "Necesitamos permitir ventas a crédito". Los cambios deben expresarse como reglas de negocio, no como modificaciones técnicas.</p>
+
+                        <h3>Capítulo 93 · Evolución Guiada por Reglas de Negocio</h3>
+                        <p><strong>Toda evolución comienza con una nueva regla de negocio.</strong> A partir de ella se derivan cambios en dominio, Specs, UML, APIs, código y testing. Se preserva la trazabilidad completa.</p>
+
+                        <h3>Capítulo 94 · Análisis de Impacto</h3>
+                        <p>Preguntas obligatorias: ¿Qué conceptos se ven afectados? ¿Qué reglas cambian? ¿Se modifica alguna invariante? ¿Existen cambios de consistencia? ¿Qué contextos participan? ¿Qué Specs deben actualizarse? ¿Qué contratos se modifican? ¿Qué datos se ven afectados? ¿Qué escenarios deben actualizarse? <strong>Nunca modificar código sin analizar impacto.</strong></p>
+
+                        <h3>Capítulo 95 · Evolución de Dominio</h3>
+                        <p>El dominio debe reflejar la realidad actual del negocio, no la original. Ejemplo: inicialmente Cliente, Producto, Venta; posteriormente se agregan Crédito, Comisión, GarantíaExtendida.</p>
+
+                        <h3>Capítulo 96 · Evolución de Specs</h3>
+                        <p>Toda modificación funcional debe reflejarse primero en las Specs. Flujo: Nueva Regla → Actualizar Spec → Validar Spec → Actualizar Implementación. <strong>Nunca modificar código sin actualizar previamente las Specs.</strong></p>
+
+                        <h3>Capítulo 97 · Evolución de Arquitectura</h3>
+                        <p>La arquitectura responde al dominio. Ejemplo: inicialmente Monolito Modular, posteriormente microservicios solo cuando exista evidencia técnica suficiente. Antipatrón: migrar arquitectura por moda.</p>
+
+                        <h3>Capítulo 98 · Gestión de Deuda Técnica</h3>
+                        <p>Tipos: estructural, funcional, documental, arquitectónica. La deuda técnica debe identificarse explícitamente. Toda deuda significativa debe registrarse en un ADR.</p>
+
+                        <h3>Capítulo 99 · Mantenimiento Asistido por IA</h3>
+                        <p>Los agentes de IA pueden analizar impacto, actualizar documentación, pruebas, refactorizar código e identificar inconsistencias. No deben alterar reglas de negocio, modificar Specs sin autorización ni introducir supuestos ocultos. <strong>La IA acelera la evolución, no la gobierna.</strong></p>
+
+                        <h3>Capítulo 100 · Gobernanza del Conocimiento</h3>
+                        <p>El activo más importante del sistema es el conocimiento, no el código. Cadena de conocimiento: Negocio → Dominio → Specs → Arquitectura → Código. Se debe mantener sincronizados todos los niveles.</p>
+
+                        <h3>Capítulo 101 · Auditoría de Cambios</h3>
+                        <p>Todo cambio debe poder responder: ¿Qué cambió? ¿Por qué cambió? ¿Quién lo solicitó? ¿Qué reglas se modificaron? ¿Qué Specs se actualizaron? ¿Qué riesgos existen?</p>
+
+                        <h3>Capítulo 102 · La Evolución como Ventaja Competitiva</h3>
+                        <p>La capacidad de evolucionar rápidamente representa una ventaja competitiva. Permite adaptarse al mercado, responder a cambios regulatorios, incorporar nuevas oportunidades y mejorar procesos continuamente.</p>
+
+                        <h3>Capítulo 103 · Modelo de Evolución Continua OpenGaPpa</h3>
+                        <p>Ciclo: Nueva Regla de Negocio → Análisis de Impacto → Actualización de Dominio → Actualización de Specs → Actualización UML → Actualización Arquitectura → Actualización Código → Actualización Testing → Despliegue → Retroalimentación → Nueva Iteración.</p>
+                    </section>
+
+                    <!-- ==================== EPÍLOGO ==================== -->
+                    <section id="epilogo">
+                        <h2 id="tit-epilogo">Epílogo</h2>
+                        <p>El recorrido completo del Framework OpenGaPpa puede resumirse así: Filosofía → AI‑Assisted Domain Discovery → Ingeniería de Requerimientos → Domain‑Driven Design → Spec‑Driven Development → Framework OpenGaPpa → Desarrollo Asistido por IA → Arquitectura → Implementación → Evolución Continua.</p>
+                        <p>Este flujo representa una nueva forma de construir software: <strong>No desde la tecnología, no desde la base de datos, no desde el código. Sino desde el conocimiento del negocio.</strong> El dominio representa la realidad, las Specs representan el comportamiento, la arquitectura representa la solución, el código representa la implementación. La Inteligencia Artificial acelera cada etapa del proceso, y OpenGaPpa proporciona el marco metodológico que permite conectar todos estos elementos en una disciplina coherente, trazable y sostenible para la construcción de software empresarial en la era de la IA.</p>
+                    </section>
+
+                    <hr class="hr-divider" id="anexos" />
+                    <h2 id="tit-anexos">Anexos</h2>
+
+                    <!-- ANEXO A -->
+                    <section id="anexo-a" class="anexo-box">
+                        <h3 id="tit-anexo-a">Anexo A · Principios Rectores del Framework OpenGaPpa</h3>
+                        <p><strong>Principio 1:</strong> El Negocio Antes que la Tecnología.</p>
+                        <p><strong>Principio 2:</strong> El Dominio Antes que el Código.</p>
+                        <p><strong>Principio 3:</strong> Las Specs Son la Fuente de Verdad.</p>
+                        <p><strong>Principio 4:</strong> La Arquitectura Debe Emerger del Dominio.</p>
+                        <p><strong>Principio 5:</strong> La IA Es un Acelerador.</p>
+                        <p><strong>Principio 6:</strong> Todo Debe Ser Trazable.</p>
+                        <p><strong>Principio 7:</strong> Comenzar Simple.</p>
+                        <p><strong>Principio 8:</strong> Evolucionar Basado en Evidencia.</p>
+                        <p><strong>Principio 9:</strong> El Conocimiento Es el Activo Principal.</p>
+                        <p><strong>Principio 10:</strong> La Evolución Nunca Termina.</p>
+                        <p><strong>Declaración Fundamental:</strong> OpenGaPpa promueve una ingeniería de software centrada en el conocimiento del negocio, estructurada mediante DDD, formalizada mediante Spec‑Driven Development y acelerada mediante IA, manteniendo trazabilidad completa entre negocio, dominio, arquitectura e implementación.</p>
+                    </section>
+
+                    <!-- ANEXO B -->
+                    <section id="anexo-b" class="anexo-box">
+                        <h3 id="tit-anexo-b">Anexo B · opg_instructions.md</h3>
+                        <p><strong>Propósito:</strong> Define las instrucciones corporativas oficiales para todos los proyectos. Establece principios, restricciones, estándares y criterios de calidad que deben ser respetados por analistas, arquitectos, desarrolladores y agentes de IA.</p>
+                        <p><strong>Misión:</strong> Diseñar, construir y evolucionar soluciones empresariales sostenibles, escalables y mantenibles, centradas en el conocimiento del negocio y asistidas por IA.</p>
+                        <p><strong>Visión:</strong> Transformar la construcción de software empresarial en un proceso trazable, repetible y gobernado por conocimiento.</p>
+                        <p><strong>Regla Suprema:</strong> Nunca comenzar por código, base de datos, framework, tecnología o pantallas. Siempre comenzar por problema de negocio, dominio, reglas, casos de uso y Specs.</p>
+                        <p>El documento detalla la obligatoriedad de DDD, Spec‑Driven Development, Ingeniería de Requerimientos Top‑Down, AI‑Assisted Domain Discovery, gestión de supuestos, arquitectura emergente (Monolito Modular por defecto), organización del código por Bounded Contexts, persistencia derivada del dominio, APIs como comportamiento, testing por Specs, documentación continua, UML derivado de Specs, ADR, y el uso de GitHub Copilot Agent como acelerador de ingeniería.</p>
+                    </section>
+
+                    <!-- ANEXO C -->
+                    <section id="anexo-c" class="anexo-box">
+                        <h3 id="tit-anexo-c">Anexo C · Skills Oficiales</h3>
+                        <p>Catálogo de capacidades especializadas:</p>
+                        <ul>
+                            <li><code>skill_ddd.md</code></li>
+                            <li><code>skill_spec_driven.md</code></li>
+                            <li><code>skill_uml.md</code></li>
+                            <li><code>skill_plantuml.md</code></li>
+                            <li><code>skill_python_flask.md</code></li>
+                            <li><code>skill_sqlite.md</code></li>
+                            <li><code>skill_testing.md</code></li>
+                            <li><code>skill_ai_assisted_development.md</code></li>
+                        </ul>
+                        <p>Cada Skill define objetivos, responsabilidades, entradas, salidas y principios rectores. El orden oficial de aplicación es: DDD → Spec‑Driven → UML → PlantUML → Python/Flask → SQLite → Testing. La Skill transversal <code>skill_ai_assisted_development</code> participa en todas las etapas.</p>
+                    </section>
+
+                    <!-- ANEXO D -->
+                    <section id="anexo-d" class="anexo-box">
+                        <h3 id="tit-anexo-d">Anexo D · Templates Oficiales</h3>
+                        <p>Plantillas estandarizadas:</p>
+                        <ul>
+                            <li><code>template_caso_uso.md</code></li>
+                            <li><code>template_spec.md</code></li>
+                            <li><code>template_evento_dominio.md</code></li>
+                            <li><code>template_aggregate.md</code></li>
+                            <li><code>template_bounded_context.md</code></li>
+                            <li><code>template_adr.md</code></li>
+                        </ul>
+                        <p>Cada template define la estructura mínima para documentar Casos de Uso, Specs, Eventos de Dominio, Aggregates, Bounded Contexts y Architecture Decision Records. Convenciones de nomenclatura: CU‑VENTA‑001, SPEC‑VENTA‑001, EVT‑VENTA‑CONFIRMADA, AGG‑VENTA, BC‑VENTAS, ADR‑001.</p>
+                    </section>
+
+                    <!-- ANEXO E -->
+                    <section id="anexo-e" class="anexo-box">
+                        <h3 id="tit-anexo-e">Anexo E · Arquitecturas de Referencia</h3>
+                        <p><strong>Arquitectura oficial 1:</strong> Monolito Modular DDD (base OpenGaPpa).</p>
+                        <p><strong>Arquitectura oficial 2:</strong> Microservicios Guiados por Dominio (solo cuando el dominio lo requiera).</p>
+                        <p>También se definen arquitecturas de referencia para ERP PyME, CRM, Sistema de Inventario y SaaS Multiempresa. Se incluye la matriz de selección arquitectónica y ADR de referencia (ADR‑001: Monolito Modular como arquitectura inicial; ADR‑002: Dominio Primero).</p>
+                    </section>
+
+                    <!-- ANEXO F -->
+                    <section id="anexo-f" class="anexo-box">
+                        <h3 id="tit-anexo-f">Anexo F · Prompt Maestro OpenGaPpa</h3>
+                        <p>Conjunto de prompts oficiales para agentes de IA:</p>
+                        <ul>
+                            <li>Prompt Maestro Universal</li>
+                            <li>Prompt de Discovery</li>
+                            <li>Prompt DDD</li>
+                            <li>Prompt Ingeniería de Requerimientos</li>
+                            <li>Prompt Casos de Uso</li>
+                            <li>Prompt Specs</li>
+                            <li>Prompt UML</li>
+                            <li>Prompt PlantUML Profesional</li>
+                            <li>Prompt Arquitectura</li>
+                            <li>Prompt API</li>
+                            <li>Prompt Base de Datos</li>
+                            <li>Prompt Implementación</li>
+                            <li>Prompt Testing</li>
+                            <li>Prompt Evolución</li>
+                            <li>Prompt GitHub Copilot Agent</li>
+                            <li>Prompt Cursor</li>
+                            <li>Prompt Claude Code</li>
+                        </ul>
+                        <p>El Prompt Maestro no reemplaza el framework; lo activa. Las Instructions gobiernan, las Skills especializan, los Templates formalizan, la Arquitectura organiza, las Specs describen el comportamiento y los Prompts coordinan la ejecución.</p>
+                    </section>
+
+                    <!-- ANEXO G -->
+                    <section id="anexo-g" class="anexo-box">
+                        <h3 id="tit-anexo-g">Anexo G · Caso de Estudio Completo — ElectroPyme ERP</h3>
+                        <p>Aplicación integral del framework desde el descubrimiento del negocio hasta la evolución. Incluye:</p>
+                        <ul>
+                            <li>FASE 1: Descubrimiento del Negocio</li>
+                            <li>FASE 2: AI‑Assisted Domain Discovery</li>
+                            <li>FASE 3: DDD</li>
+                            <li>FASE 4: Casos de Uso</li>
+                            <li>FASE 5: Specs</li>
+                            <li>FASE 6: UML</li>
+                            <li>FASE 7: Arquitectura (Monolito Modular)</li>
+                            <li>FASE 8: Persistencia</li>
+                            <li>FASE 9: APIs REST</li>
+                            <li>FASE 10: Implementación</li>
+                            <li>FASE 11: Testing</li>
+                            <li>FASE 12: Evolución</li>
+                        </ul>
+                        <p>El caso demuestra cómo DDD, Spec‑Driven, arquitectura guiada por dominio y desarrollo asistido por IA transforman conocimiento empresarial en software.</p>
+                    </section>
+
+                    <!-- ANEXO H -->
+                    <section id="anexo-h" class="anexo-box">
+                        <h3 id="tit-anexo-h">Anexo H · Integración con GitHub Copilot Agent</h3>
+                        <p>Guía oficial de trabajo con agentes de IA. Define el rol de Copilot Agent como analista, arquitecto, desarrollador, tester y documentador asistido, pero no como dueño del dominio ni de las reglas de negocio. Establece la arquitectura de contexto (Instructions → Skills → Templates → Specs → Prompt), la estructura del repositorio, el archivo <code>copilot-instructions.md</code>, el flujo oficial de trabajo, el prompting corporativo, la implementación guiada por Specs, la evolución guiada por reglas de negocio, el análisis de impacto obligatorio, las métricas de calidad y los antipatrones.</p>
+                    </section>
+
+                    <!-- ANEXO I -->
+                    <section id="anexo-i" class="anexo-box">
+                        <h3 id="tit-anexo-i">Anexo I · Glosario Oficial</h3>
+                        <p>Diccionario corporativo de conceptos: Aggregate, Aggregate Root, AI‑Assisted Development, API, ADR, Bounded Context, Business Rule, Caso de Uso, Clean Architecture, Context Map, DDD, Domain Event, Dominio, Dominio Base, Entidad, Evento, Evolución Continua, Framework OpenGaPpa, GitHub Copilot Agent, IA, Impact Analysis, Instructions, Invariante, Lenguaje Ubicuo, Microservicio, Monolito Modular, PlantUML, Postcondición, Precondición, Prompt, Prompt Maestro, Regla de Negocio, Requerimiento, Skill, Software Empresarial, Spec, Spec‑Driven Development, Supuesto, Template, Testing, Trazabilidad, UML, Value Object, entre otros.</p>
+                        <p>Define la cadena oficial de conocimiento: Negocio → Dominio → Casos de Uso → Specs → Arquitectura → Código → Testing → Evolución.</p>
+                    </section>
+
+                    <!-- ANEXO J -->
+                    <section id="anexo-j" class="anexo-box">
+                        <h3 id="tit-anexo-j">Anexo J · Checklist Universal de Proyectos</h3>
+                        <p>Lista oficial de verificación de calidad con 15 secciones:</p>
+                        <ol>
+                            <li>Negocio</li>
+                            <li>AI‑Assisted Domain Discovery</li>
+                            <li>DDD</li>
+                            <li>Ingeniería de Requerimientos</li>
+                            <li>Specs</li>
+                            <li>UML</li>
+                            <li>Arquitectura</li>
+                            <li>Persistencia</li>
+                            <li>APIs</li>
+                            <li>Implementación</li>
+                            <li>Testing</li>
+                            <li>GitHub Copilot Agent</li>
+                            <li>Documentación</li>
+                            <li>Evolución Continua</li>
+                            <li>Trazabilidad Completa</li>
+                        </ol>
+                        <p>Cada sección contiene ítems de cumplimiento y un resultado parcial. La evaluación final clasifica el proyecto en Nivel 1 (Inmaduro), Nivel 2 (Operacional), Nivel 3 (OpenGaPpa Compatible) o Nivel 4 (OpenGaPpa Certificado).</p>
+                    </section>
+
+                    <!-- Footer -->
+                    <div class="footer-note">
+                        <p class="mb-0">OpenGaPpa (OPG Latam) · AI‑Native Engineering Framework · Versión 1.0</p>
+                        <p class="mb-0">© J. Gabriel Eterovic S. — Documento íntegro generado a partir del manual oficial.</p>
+                    </div>
+
+                </div> <!-- content-card -->
+            </div> <!-- col -->
+        </div> <!-- row -->
+    </div> <!-- main-container -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script>
+        // ===== BOTÓN SUBIR =====
+        const btnTop = document.getElementById('btnTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                btnTop.classList.add('visible');
+            } else {
+                btnTop.classList.remove('visible');
+            }
+        });
+
+        // ===== BÚSQUEDA EN TOC =====
+        const searchInput = document.getElementById('tocSearch');
+        const tocLinks = document.querySelectorAll('#tocList .toc-link');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const term = this.value.toLowerCase().trim();
+                tocLinks.forEach(link => {
+                    const text = link.textContent.toLowerCase();
+                    const parent = link.closest('li');
+                    if (term === '') {
+                        parent.style.display = '';
+                    } else {
+                        parent.style.display = text.includes(term) ? '' : 'none';
+                    }
+                });
+            });
+        }
+
+        // ===== MARCAR ENLACE ACTIVO EN TOC (SCROLL) =====
+        const titulos = document.querySelectorAll('h2[id], h3[id]');
+        const tocItems = document.querySelectorAll('#tocList .toc-link');
+        window.addEventListener('scroll', function() {
+            let current = '';
+            titulos.forEach(titulo => {
+                const top = titulo.offsetTop - 100;
+                if (window.scrollY >= top) {
+                    current = titulo.getAttribute('id');
+                }
+            });
+            tocItems.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== FUNCIÓN MEJORADA PARA NAVEGAR AL TÍTULO (PRECISA EN MÓVIL) =====
+        function navigateToTitle(targetId) {
+            // 1. Cerrar cualquier collapse abierto
+            const navbarCollapse = document.getElementById('navbarNav');
+            const mobileCollapse = document.getElementById('tocMobile');
+            let hasCollapseToClose = false;
+
+            if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                const collapse = new bootstrap.Collapse(navbarCollapse, { toggle: true });
+                collapse.hide();
+                hasCollapseToClose = true;
+            }
+            if (mobileCollapse && mobileCollapse.classList.contains('show')) {
+                const collapse = new bootstrap.Collapse(mobileCollapse, { toggle: true });
+                collapse.hide();
+                hasCollapseToClose = true;
+            }
+
+            // 2. Esperar a que los collapses se cierren completamente
+            const delay = hasCollapseToClose ? 350 : 0;
+
+            setTimeout(function() {
+                const target = document.getElementById(targetId);
+                if (target) {
+                    // 3. Usamos requestAnimationFrame para asegurar que el navegador
+                    // haya terminado de renderizar antes de hacer scroll
+                    requestAnimationFrame(function() {
+                        // 4. Calcular la posición exacta del título
+                        const rect = target.getBoundingClientRect();
+                        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                        const navbarHeight = document.querySelector('.navbar-opg').offsetHeight || 80;
+                        // Ajustar el offset para que el título quede justo debajo de la barra
+                        const targetPosition = rect.top + scrollTop - navbarHeight - 10;
+
+                        // 5. Usar window.scrollTo para un control preciso (más fiable en móvil)
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    });
+                }
+            }, delay);
+        }
+
+        // ===== ASIGNAR EVENTOS A TODOS LOS ENLACES =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Enlaces de la navbar
+            document.querySelectorAll('.nav-link-close').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        navigateToTitle(targetId);
+                    }
+                });
+            });
+
+            // Enlaces del TOC lateral (desktop)
+            document.querySelectorAll('#tocList .toc-link').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        navigateToTitle(targetId);
+                    }
+                });
+            });
+
+            // Enlaces del TOC móvil
+            document.querySelectorAll('.toc-mobile-close').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        navigateToTitle(targetId);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
